@@ -92,7 +92,7 @@ h1 em{font-style:normal;color:#FFD84D}
 .btn{position:relative;width:100%;height:56px;margin-top:8px;border-radius:16px;box-shadow:0 10px 22px -10px rgba(49,130,246,.6);background:var(--red);color:#fff;font-size:17px;font-weight:800;overflow:hidden}
 .btn::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-50%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:sweep 3s 1.2s infinite}
 @keyframes sweep{60%,100%{left:120%}}
-.btn.done{background:var(--red-d)}.btn.done::after{display:none}
+.btn.done{background:var(--red)}.btn.done::after{display:none}
 .btn:disabled{opacity:.35}.btn:disabled::after{display:none}
 
 /* sheet */
@@ -227,6 +227,7 @@ h1{margin-top:16px}
 .teams button.on{background:var(--ink)!important;color:#fff}
 .sheet .go{background:var(--ink);color:#fff}.sheet .go i{background:rgba(255,255,255,.14);color:#fff}
 .sheet .two .r{background:var(--ink);color:#fff}
+.bottom .row .sec,.bottom .row .btn{height:56px;margin-top:0;font-size:17px}
 </style>
 </head>
 <body>
@@ -250,9 +251,8 @@ h1{margin-top:16px}
   <div class="bottom">
     <div class="row">
       <button class="sec" id="bStores">매장 목록 <small>18</small></button>
-      <button class="sec" id="bCourse">추천 코스</button>
+      <button class="btn" id="bJoin">참여하기</button>
     </div>
-    <button class="btn" id="bJoin">참여하기</button>
   </div>
 </div>
 
@@ -382,30 +382,14 @@ async function fb() {
   firebase.initializeApp(FIREBASE); return db = firebase.database();
 }
 
-async function counts() {
-  const d = await fb().catch(() => null);
-  if (!d) { const m = {}; const s = saved(); if (s) m[s.team] = 1; return m; }  // 미리보기
-  const snap = await d.ref(`${ROOT}/teamCount`).get(); return snap.val() || {};
-}
-async function rate() {
-  openSheet('참여 현황', '<div class="upd">불러오는 중</div>');
-  const c = await counts().catch(() => ({})), me = saved()?.team;
-  const total = D.teams.reduce((a, t) => a + (c[t] || 0), 0), all = D.teams.reduce((a, t) => a + (D.teamSize[t] || 0), 0);
-  const pct = (n, sz) => sz ? Math.min(100, Math.round(n / sz * 100)) : 0;
-  const rows = D.teams.map(t => { const n = c[t] || 0, sz = D.teamSize[t] || 0, p = pct(n, sz);
-    return `<div class="bar${t === me ? ' me' : ''}"><div class="hd"><span>${t}${t === me ? '<small>우리 부서</small>' : ''}</span><b>${sz ? p + '%' : n + '명'}</b></div><div class="tr"><i data-w="${sz ? p : 0}"></i></div></div>`; }).join('');
-  $('#shB').innerHTML = `<div class="total"><span>제휴사업부 전체</span><b>${all ? pct(total, all) + '%' : total + '명'}</b></div>${rows}<div class="upd">부서 인원 대비 참여율</div>`;
-  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('.bar i').forEach(i => i.style.width = i.dataset.w + '%')));
-}
-$('#bCourse').onclick = course;
 
 let memo = null;
 const saved = () => { if (memo) return memo; try { return JSON.parse(localStorage.getItem(LS)); } catch (e) { return null; } };
-const setBtn = () => { const s = saved(); $('#bJoin').classList.toggle('done', !!s); $('#bJoin').textContent = s ? '참여 현황' : '참여하기'; };
+const setBtn = () => { const s = saved(); $('#bJoin').classList.toggle('done', !!s); $('#bJoin').textContent = s ? '추천 코스' : '참여하기'; };
 setBtn();
 const mPhone = d => `${d.slice(0, 3)}-${d.slice(3, 5)}**-${d.slice(7, 9)}**`;
 const mId = m => { const [u, h] = m.split('@'); return u.slice(0, 2) + '***' + (h ? '@' + h : ''); };
-$('#bJoin').onclick = () => saved() ? rate() : join();
+$('#bJoin').onclick = () => saved() ? course() : join();
 function join() {
   let team = '';
   openSheet('참여하기', `<div class="field" style="margin-top:6px"><label>소속 부서</label><div class="teams">${D.teams.map(t => `<button data-t="${t}">${t}</button>`).join('')}</div></div>
@@ -436,7 +420,7 @@ async function save(rec) {
 function done(rec, fresh) {
   openSheet('', `<div class="ok"><svg class="${fresh ? 'slam' : ''}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#EEF5FF" stroke="#3182F6" stroke-width="4"/><circle cx="50" cy="50" r="38" fill="none" stroke="#3182F6" stroke-width="1.5" stroke-dasharray="3 3"/><text x="50" y="46" text-anchor="middle" font-size="15" font-weight="800" fill="#1B64DA">참여</text><text x="50" y="66" text-anchor="middle" font-size="15" font-weight="800" fill="#1B64DA">완료</text></svg>
   <h4>참여 완료</h4><p>이제 매장 3곳 이상에서<br>단골 맺고 주문하면 돼요</p></div>
-  <div class="two"><button class="l" onclick="storeList()">매장 보기</button><button class="r" onclick="rate()">참여 현황</button></div>`);
+  <div class="two"><button class="l" onclick="storeList()">매장 보기</button><button class="r" onclick="course()">추천 코스</button></div>`);
   if (fresh) confetti();
 }
 function confetti() {
