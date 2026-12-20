@@ -33,8 +33,9 @@ h1 em{font-style:normal;color:#FFD84D}
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
 /* street (점심 12시) */
-.street{position:relative;z-index:1;flex:1;min-height:250px;overflow:hidden}
-.sun{position:absolute;right:18px;top:0;width:142px;height:142px;z-index:1}
+.street{position:relative;z-index:1;flex:1;min-height:200px;overflow:hidden}
+.top{flex:none}.bottom{flex:none}
+.sun{position:absolute;right:12px;top:calc(92px + env(safe-area-inset-top));width:min(104px,26vw);height:min(104px,26vw);z-index:1}
 .sun .glow{position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,201,77,.55),rgba(255,201,77,0));animation:glow 4s ease-in-out infinite}
 .sun .rays{position:absolute;inset:0;animation:spin 40s linear infinite}
 .sun .seal{position:absolute;inset:0;transform:rotate(-14deg);animation:stampDown 6s cubic-bezier(.16,1,.3,1) infinite}
@@ -53,8 +54,8 @@ h1 em{font-style:normal;color:#FFD84D}
 .cl::after{width:calc(var(--s)*.85px);height:calc(var(--s)*.85px);left:calc(var(--s)*1.2px);top:calc(var(--s)*-.32px)}
 @keyframes drift{from{transform:translateX(460px)}to{transform:translateX(calc(var(--s)*-3px))}}
 .skyline,.shops{position:absolute;left:0;right:0;overflow:hidden}
-.skyline{bottom:62px;height:170px}
-.shops{bottom:60px;height:240px}
+.skyline{bottom:62px;height:calc(170px * var(--k,1))}
+.shops{top:0;bottom:60px}
 .track{position:absolute;bottom:0;left:0;display:flex;align-items:flex-end;width:max-content;animation:slide 70s linear infinite}
 .skyline .track{gap:6px;animation-duration:110s}
 .skyline i{flex:none;background:#E9D3C2;border-radius:4px 4px 0 0;opacity:.6}
@@ -169,9 +170,13 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:40}
 /* ── mini game skin ── */
 .left{margin-left:auto;display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.9);box-shadow:0 6px 16px -6px rgba(31,80,140,.25)}
 .left small{font-size:11px;font-weight:800;color:var(--ink2)}.left b{font-family:'NHN';font-size:14px;color:var(--ink)}
-h1{margin-top:16px}
-.evt{display:inline-block;margin-top:30px;padding:5px 12px;border:2.5px solid var(--ink);border-radius:10px;background:#fff;box-shadow:3px 3px 0 var(--ink);font-size:12.5px;font-weight:800;color:var(--ink);transform:rotate(-2deg)}
-.sub{margin-top:8px}
+h1{margin-top:14px}
+.evt{display:inline-block;margin-top:22px;padding:5px 12px;border:2.5px solid var(--ink);border-radius:10px;background:#fff;box-shadow:3px 3px 0 var(--ink);font-size:12.5px;font-weight:800;color:var(--ink);transform:rotate(-2deg)}
+.sub{margin-top:12px;font-size:15.5px;line-height:1.5}
+.gift{display:flex;gap:6px;margin-top:12px;animation:fadeUp .7s .3s both}
+.gift span{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;background:#fff;border:2px solid var(--ink);font-size:13px;font-weight:800;color:var(--ink)}
+.gift span.hot{background:#FFD84D;box-shadow:2px 2px 0 var(--ink)}
+.gift span b{color:var(--red-d)}
 .coin{position:absolute;left:50%;top:-34px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFF3A8,#FFD23F 55%,#E9A800);border:2px solid #C98A00;animation:spinC 1.6s linear infinite,floatC 2s ease-in-out infinite}
 .coin::before{content:'';position:absolute;right:-7px;top:-6px;width:8px;height:8px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twinkle 1.6s ease-in-out infinite}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
@@ -229,6 +234,8 @@ h1{margin-top:16px}
 .sheet .two .r{background:var(--ink);color:#fff}
 .bottom .row{grid-template-columns:1fr}.bottom .row .sec,.bottom .row .btn{height:54px;margin-top:0;font-size:17px}
 .field label small{margin-left:4px;font-size:12px;font-weight:600;color:var(--ink2)}
+@media (max-height:700px){h1{font-size:38px}.evt{margin-top:16px}.bottom .row .sec,.bottom .row .btn{height:50px}}
+@media (max-height:620px){h1{font-size:34px}.evt{margin-top:12px}.sub{font-size:14.5px}.gift{margin-top:9px}.street{min-height:170px}.chick{width:90px;margin-left:-45px}.bottom{padding-top:12px}.bottom .row .sec,.bottom .row .btn{height:46px;font-size:16px}.sun{top:calc(80px + env(safe-area-inset-top))}}
 </style>
 </head>
 <body>
@@ -238,11 +245,12 @@ h1{margin-top:16px}
     <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjEwNCIgaGVpZ2h0PSIyNC4yNjY3IiB2aWV3Qm94PSIwIDAgMTA0IDI0LjI2NjciIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJpbWdfcGF5Y29fdHh0X3JlZF8xNTBkcCI+CjxnIGlkPSJWZWN0b3IiPgo8cGF0aCBkPSJNMTAwLjI5NiAzLjU3NDQ4Qzk4LjIxMDMgMS41NjY3NiA5NS4zNzcxIDAuMzc4NzkyIDkyLjE4MzMgMC4zNzg3OTJDODguOTg5NSAwLjM3ODc5MiA4Ni4xNTIgMS41NjY3NiA4NC4wNzA2IDMuNTc0NDhDODEuOTI0IDUuNjQ3OTUgODAuNzIwNCA4LjYwMjUzIDgwLjcyMDQgMTEuOTEyMkM4MC43MjA0IDE1LjIyMTkgODEuOTI0IDE4LjE3NjQgODQuMDcwNiAyMC4yNTQzQzg2LjE1MiAyMi4yNjIgODguOTg5NSAyMy40NSA5Mi4xODMzIDIzLjQ1Qzk1LjM3NzEgMjMuNDUgOTguMjE0NiAyMi4yNjIgMTAwLjI5NiAyMC4yNTQzQzEwMi40NDMgMTguMTgwOCAxMDMuNjQ2IDE1LjIyNjIgMTAzLjY0NiAxMS45MTIyQzEwMy42NDYgOC41OTgxNSAxMDIuNDQzIDUuNjQ3OTUgMTAwLjI5NiAzLjU3NDQ4Wk05Ni42NTkgMTYuMjk1OUM5NS41NjQgMTcuNDg4MiA5NC4wNjQ4IDE4LjE4OTYgOTIuMTc5IDE4LjE4OTZDOTAuMjkzMSAxOC4xODk2IDg4Ljc5NCAxNy40ODgyIDg3LjY5ODkgMTYuMjk1OUM4Ni42OTA4IDE1LjE2MDUgODYuMTA4NiAxMy43MDA3IDg2LjEwODYgMTEuOTE2NkM4Ni4xMDg2IDEwLjEzMjQgODYuNjYwNCA4LjY2ODI5IDg3LjY2ODUgNy41MzczMUM4OC43NjM1IDYuMzQ0OTUgOTAuMjkzMSA1LjY0MzU3IDkyLjE3NDYgNS42NDM1N0M5NC4wNTYxIDUuNjQzNTcgOTUuNTU5NiA2LjM0NDk1IDk2LjY1NDYgNy41MzczMUM5Ny42NjI4IDguNjcyNjcgOTguMjQ1IDEwLjEzMjQgOTguMjQ1IDExLjkxNjZDOTguMjQ1IDEzLjcwMDcgOTcuNjY3MSAxNS4xNjA1IDk2LjY1NDYgMTYuMjk1OUg5Ni42NTlaIiBmaWxsPSIjRkYyMjMzIi8+CjxwYXRoIGQ9Ik03Ni4xNjIxIDE1LjU0MTlMNzYuMDU3OCAxNS42NzM0Qzc1LjMzMjIgMTYuNTg1MiA3NC41MTk2IDE3LjIyNTIgNzMuNTY4IDE3LjYzMjlDNzIuODIwNiAxNy45ODM2IDcxLjg5NSAxOC4xODk2IDcwLjkwNDMgMTguMTg5NkM2OC45NzkzIDE4LjE4OTYgNjcuMjc1OSAxNy41NDA4IDY2LjE1OTIgMTYuMzI2NUM2NS4xMjUgMTUuMjIxOCA2NC41NDI3IDEzLjY0ODEgNjQuNTQyNyAxMS44ODU5QzY0LjU0MjcgOS44MzQzMyA2NS4zNTUzIDguMTQ2NjIgNjYuNzA2NyA3LjAxNTY0QzY3LjgwNjEgNi4xMTI2IDY5LjA3NDkgNS41ODY1NyA3MC45MDg2IDUuNTg2NTdDNzEuNzc3NyA1LjU4NjU3IDcyLjYxNjMgNS43NjE5MSA3My4zNzI0IDYuMDU1NjJDNzQuMjYzMiA2LjQwMTkzIDc1LjAxOTMgNi45NTg2NSA3NS43Nzk3IDcuNzI1NzlMNzUuODg4NCA3LjgzNTM4TDc5LjgyMDkgNC41MDgxOUw3OS43MTY2IDQuMzc2NjhDNzguNTk5OCAyLjk3ODI5IDc3LjI3NDUgMS45NzAwNSA3Ni4wMjc0IDEuMzkxNDFDNzQuNTc2MSAwLjcyMDcwNiA3Mi43OTQ1IDAuMzU2ODYzIDcwLjc4NyAwLjM1Njg2M0M2Ny42ODg3IDAuMzU2ODYzIDY0Ljk0MjUgMS4zOTE0MSA2Mi44ODcyIDMuMTg4NzFDNjAuNTMyIDUuMjkyODYgNTkuMTQ1OSA4LjMzOTUgNTkuMTQ1OSAxMS44OTQ2QzU5LjE0NTkgMTQuODcxMiA2MC4xNDA5IDE3LjUyMzMgNjEuODYxNyAxOS41MzU0QzYzLjk3MzUgMjEuOTQyIDY3LjExMDggMjMuNDMyNCA3MC43ODcgMjMuNDMyNEM3My4xMjkxIDIzLjQzMjQgNzUuMDAxOSAyMi45NzY1IDc2LjU0ODggMjIuMDkxQzc3Ljk0MzcgMjEuMjk3NiA3OS4wNjA0IDIwLjE2NjYgODAuMDUxMiAxOC43MTEyTDgwLjE0MjQgMTguNTc1M0w3Ni4xNjIxIDE1LjU1NVYxNS41NDE5WiIgZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9IiNGRjIyMzMiLz4KPHBhdGggZD0iTTUzLjAzMiAwLjkyNjc1NUw0OC40MDQzIDEwLjEyODFMNDMuODExMiAwLjkyNjc1NUgzNy42MTQ4TDQ1LjcxMDIgMTUuODA5M1YyMi44NDVINTEuMTAyN1YxNS44MDkzTDU5LjE5OCAwLjkyNjc1NUg1My4wMzJaIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZmlsbD0iI0ZGMjIzMyIvPgo8cGF0aCBkPSJNMzMuMTEzMSAwLjkyNjc1NUgyNS45NTY0TDE3Ljg2OTcgMjIuODQ1SDIzLjM3NTNMMjQuOTE3OCAxOC42MTkySDM0LjI0MjlMMzUuODE1OSAyMi44NDVINDEuMjkxTDMzLjExMzEgMC45MjY3NTVaTTI5LjU1IDUuOTY3OTZMMzIuNDE3OSAxMy42ODc2SDI2LjczNDJMMjkuNTUgNS45Njc5NloiIGZpbGw9IiNGRjIyMzMiLz4KPHBhdGggZD0iTTE3LjM1MjYgMy43NzYxNEMxNi41NjE4IDIuNzk0MiAxNS41NTggMi4wMjcwNiAxNC4zMTUyIDEuNTA1NDFDMTMuMzYzNiAxLjEwMjExIDExLjkxMjMgMC45MjIzODIgMTAuODA0MiAwLjkyMjM4MkgwLjM1Mzc0MVYyMi44NDA3SDUuNzQ2MjhWMTYuOTA5NkgxMC44MDQyQzEyLjEyOTUgMTYuOTA5NiAxMy43Mjg2IDE2LjYwNzEgMTQuODg0NSAxNi4wNTQ4QzE2LjQ0MDEgMTUuMzE4MyAxNy41OTYgMTQuMDI1MSAxOC4yOTEyIDEyLjQ5NTJDMTguNzczNSAxMS4zOTQ5IDE5LjA0NzMgMTAuMTcxOSAxOS4wNDczIDguODg3NDlDMTkuMDQ3MyA2Ljk2MzA2IDE4LjQ0MzMgNS4xODc2OCAxNy4zNDgzIDMuNzc2MTRIMTcuMzUyNlpNMTIuMzY4NSAxMS42OTc0QzExLjk3MzEgMTEuODgxNSAxMS4zMDgzIDEyLjEwMDcgMTAuMzgyNyAxMi4xMDA3SDUuNDQ2NDVWNS44MDEzOUgxMC4xMTMzQzEwLjkxMjkgNS44MDEzOSAxMS42ODIgNS45MTk3NSAxMi4xMjA5IDYuMTEyNjNDMTIuNzQyMiA2LjM4MDA0IDEzLjE4MTEgNi43NTcwMyAxMy40NjM2IDcuMjY1NTNDMTMuNzExMiA3LjcwODI4IDEzLjgyODYgOC4yMzg3MSAxMy44Mjg2IDguODk2MjZDMTMuODI4NiAxMC4zMTIyIDEzLjM1MDYgMTEuMjMyNyAxMi4zNjQyIDExLjcwNjJMMTIuMzY4NSAxMS42OTc0WiIgZmlsbD0iI0ZGMjIzMyIvPgo8L2c+CjwvZz4KPC9zdmc+Cg==" alt="PAYCO"><i></i>단골UP<span class="left"><small>남은 기간</small><b id="dday"></b></span></div>
     <div class="evt">제휴사업부 점심 이벤트</div>
     <h1><span>단골UP</span><span>점심 <em>도장깨기</em></span></h1>
-    <p class="sub">구로 단골UP 매장 <b>3곳 이상</b><br>단골 맺고 주문하면 상품권 응모</p>
+    <p class="sub">구로 단골UP 매장에서<br><b>단골 맺고 점심 주문</b>만 하면 끝</p>
+    <div class="gift"><span class="hot">상품권 <b>15장</b></span><span>주문 1건부터 응모</span></div>
+    <div class="sun" aria-hidden="true"><div class="glow"></div><svg class="rays" viewBox="0 0 96 96" id="rays"></svg><div class="mark"></div><svg class="seal" viewBox="0 0 96 96"><defs><filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.55"/><feComposite in="SourceGraphic" operator="in"/></filter></defs><defs><radialGradient id="sg" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#FFC24A"/><stop offset="1" stop-color="#FF8A1F"/></radialGradient></defs><circle cx="48" cy="48" r="30" fill="url(#sg)"/><g filter="url(#ink)" fill="#fff" text-anchor="middle" font-family="NHN,Pretendard Variable,sans-serif" font-weight="800"><text x="48" y="52" font-size="17" letter-spacing="-.5">단골</text><text x="48" y="63" font-size="8.5" letter-spacing="1">LUNCH</text></g></svg></div>
       </header>
 
   <div class="street">
-    <div class="sun" aria-hidden="true"><div class="glow"></div><svg class="rays" viewBox="0 0 96 96" id="rays"></svg><div class="mark"></div><svg class="seal" viewBox="0 0 96 96"><defs><filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.55"/><feComposite in="SourceGraphic" operator="in"/></filter></defs><defs><radialGradient id="sg" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#FFC24A"/><stop offset="1" stop-color="#FF8A1F"/></radialGradient></defs><circle cx="48" cy="48" r="30" fill="url(#sg)"/><g filter="url(#ink)" fill="#fff" text-anchor="middle" font-family="NHN,Pretendard Variable,sans-serif" font-weight="800"><text x="48" y="52" font-size="17" letter-spacing="-.5">단골</text><text x="48" y="63" font-size="8.5" letter-spacing="1">LUNCH</text></g></svg></div>
     <div class="skyline"><div class="track" id="sky"></div></div>
     <div class="shops"><div class="track" id="shTrack"></div></div>
     <div class="walkway"></div>
@@ -264,22 +272,26 @@ h1{margin-top:16px}
 </div>
 <canvas id="cf"></canvas>
 
-<script>
+<script>// 구로 단골UP 도장깨기 — 공통 데이터 (HTML · 메일 이미지 공용)
+// 매장: 2026-12-18 리얼 센터 기준 매장식사 사용 19곳 중 합정뒷고기(15시 오픈) 제외 18곳 / 카테고리 = 센터 앱 노출 정보 2차 카테고리 / 식권 = 영업현황관리 + 사용자 확인
 window.PROMO = {
   title: '구로 단골UP 도장깨기',
   period: '12.21 월 – 12.31 목',
   periodShort: '12/21 – 12/31',
   need: 3,
+  // 시상 (시안 — 확정 전)
   awards: [
-    { name: '최다 방문상', desc: '주문 횟수가 가장 많은 1명' },
-    { name: '최다 매장상', desc: '가장 많은 매장을 다닌 1명' },
-    { name: '행운상', desc: '3곳 이상 참여자 중 추첨 1명' },
+    { name: '도장왕', tag: '여러 매장 · 7명', desc: '가장 여러 매장에서 주문한 분' },
+    { name: '단골왕', tag: '한 매장 · 7명', desc: '한 매장에서 가장 자주 주문한 분' },
+    { name: '행운상', tag: '추첨 · 1명', desc: '1건이라도 주문한 분 중 추첨' },
   ],
   notice: [
     '단골 맺기를 한 매장의 주문만 인정돼요',
     '참여할 때 입력한 정보와 PAYCO 계정 정보가 같아야 해요',
   ],
+  // 팀 목록 (받으면 교체)
   teams: ['기업복지사업실', '제휴영업실', '비즈그로스팀'],
+  // 팀별 인원 (참여율 계산용, 받으면 교체)
   teamSize: { '기업복지사업실': 15, '제휴영업실': 15, '비즈그로스팀': 5 },
   zones: {
     near: '회사 도보 5분',
@@ -314,14 +326,13 @@ window.PROMO = {
   ],
   catColor: { '카페': ['#B7794C', '#F3DCC6'], '한식': ['#E07A2F', '#FFE1C4'], '일식': ['#3F9C8E', '#CDEDE7'], '중식': ['#D9452F', '#FFD3C9'], '양식': ['#D99A1E', '#FFEDB8'], '아시안': ['#5E9E4C', '#DCEFCF'] },
 };
-
 </script>
 <script>
 const FIREBASE = { apiKey: 'AIzaSyBc1cFRmGoBldG0CcqI1TmxbYjU3Eh5oc4', authDomain: 'dangolup-test.firebaseapp.com', databaseURL: 'https://dangolup-test-default-rtdb.asia-southeast1.firebasedatabase.app', projectId: 'dangolup-test', appId: '1:380825764626:web:7a2453f0390a87363069cb' };
 const ROOT = 'promo202612';
 const D = window.PROMO, $ = s => document.querySelector(s), LS = 'dangol_promo_202612';
 const col = c => D.catColor[c];
-(()=>{const end=new Date('2026-12-31T23:59:59+09:00'),st=new Date('2026-12-21T00:00:00+09:00'),now=new Date();const left=Math.ceil((end-now)/864e5);$('#dday').textContent=now<st?`시작 D-${Math.ceil((st-now)/864e5)}`:left>=0?`${left}일`:'종료';})();
+(()=>{const end=new Date('2026-12-31T23:59:59+09:00'),st=new Date('2026-12-21T00:00:00+09:00'),now=new Date();const left=Math.ceil((end-now)/864e5);$('#dday').textContent=now<st?`시작 D-${Math.ceil((st-now)/864e5)}`:now<=end?`${left}일`:'종료';})();
 
 document.getElementById('rays').innerHTML = Array.from({ length: 12 }, (_, i) => `<rect x="45.5" y="${i % 2 ? 4 : 1}" width="5" height="${i % 2 ? 9 : 12}" rx="2.5" fill="${i % 2 ? '#FFC64D' : '#FFB23F'}" transform="rotate(${i * 30} 48 48)"/>`).join('');
 document.getElementById('clouds').innerHTML = [[34,8,38,-4],[22,20,60,-30],[46,30,28,-12],[18,40,75,-50],[28,52,48,-20],[40,14,32,-22],[20,60,66,-8],[52,44,24,-2]]
@@ -330,10 +341,11 @@ const TONES = [['#FF7A93', '#FFD3DC'], ['#2FBF94', '#BFEFDF'], ['#FF9F2E', '#FFE
 (() => {
   const hs = [178, 204, 170, 196, 184, 208, 174, 192];
   const one = D.stores.map((s, i) => { const [a, bg] = TONES[i % TONES.length], w = Math.max(100, s.name.length * 14 + 40);
-    return `<div class="shop" style="width:${w}px;height:${hs[i % 8]}px;--bg:${bg};--a:${a}">${s.ticket ? '<i class="coin"></i>' : ''}<div class="sign" data-i="${i}">${s.name}${s.ticket ? '<span class="tk">식권</span>' : ''}</div><div class="win"></div><div class="awn"></div><div class="front"><b></b><b></b></div></div>`; }).join('');
+    return `<div class="shop" style="width:${w}px;height:calc(${hs[i % 8]}px * var(--k,1));--bg:${bg};--a:${a}">${s.ticket ? '<i class="coin"></i>' : ''}<div class="sign" data-i="${i}">${s.name}${s.ticket ? '<span class="tk">식권</span>' : ''}</div><div class="win"></div><div class="awn"></div><div class="front"><b></b><b></b></div></div>`; }).join('');
   const tr = $('#shTrack'); tr.innerHTML = one + one;
   tr.onclick = e => { const g = e.target.closest('.sign'); if (g) { openSheet('', ''); storeDetail(D.stores[g.dataset.i], false); } };
   const sk = Array.from({ length: 22 }, (_, i) => `<i style="width:${30 + (i * 37) % 40}px;height:${60 + (i * 53) % 100}px"></i>`).join(''); $('#sky').innerHTML = sk + sk;
+  const fit = () => { const st = $('.street'); st.style.setProperty('--k', Math.min(1, Math.max(.6, (st.clientHeight - 62 - 44) / 208))); }; fit(); addEventListener('resize', fit);
   const say = $('#say'), ch = $('.chick'); let last = -1, n = 0;
   say.onclick = e => { e.stopPropagation(); if (say.dataset.i) { openSheet('', ''); storeDetail(D.stores[say.dataset.i], false); } };
   ch.onclick = () => { ch.classList.remove('jump'); void ch.offsetWidth; ch.classList.add('jump'); const p = document.createElement('div'); p.className = 'plus'; p.textContent = '+1'; ch.parentNode.appendChild(p); setTimeout(() => p.remove(), 800); };
@@ -421,7 +433,7 @@ async function save(rec) {
 }
 function done(rec, fresh) {
   openSheet('', `<div class="ok"><svg class="${fresh ? 'slam' : ''}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#EEF5FF" stroke="#3182F6" stroke-width="4"/><circle cx="50" cy="50" r="38" fill="none" stroke="#3182F6" stroke-width="1.5" stroke-dasharray="3 3"/><text x="50" y="46" text-anchor="middle" font-size="15" font-weight="800" fill="#1B64DA">참여</text><text x="50" y="66" text-anchor="middle" font-size="15" font-weight="800" fill="#1B64DA">완료</text></svg>
-  <h4>참여 완료</h4><p>이제 매장 3곳 이상에서<br>단골 맺고 주문하면 돼요</p></div>
+  <h4>참여 완료</h4><p>이제 참여 매장에서<br>단골 맺고 주문하면 돼요</p></div>
   <div class="two"><button class="l" onclick="storeList()">매장 보기</button><button class="r" onclick="course()">추천 코스</button></div>`);
   if (fresh) confetti();
 }
