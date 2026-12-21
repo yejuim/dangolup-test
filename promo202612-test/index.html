@@ -254,19 +254,41 @@ h1{margin-top:14px}
 .field label small{margin-left:4px;font-size:12px;font-weight:600;color:var(--ink2)}
 
 /* award section */
-.awsec{position:relative;z-index:1;padding:8px 20px 22px;background:linear-gradient(180deg,#FFE6C7 0,#FFF6EA 60px,#fff 140px)}
 .aw-en{text-align:center;font-size:11.5px;font-weight:800;letter-spacing:.2em;color:var(--red)}
 .awsec h2{margin-top:6px;text-align:center;font-family:'NHN','Pretendard';font-size:26px;font-weight:800;letter-spacing:-.5px;color:var(--ink)}
 .awsec h2 em{font-style:normal;color:var(--red-d)}
 .aw-lead{margin:6px 0 16px;text-align:center;font-size:14px;font-weight:700;color:var(--ink2)}
-.awsec .nts-h{margin-top:14px}
 /* award detail (first screen) */
-.awd{position:relative;z-index:2;padding:18px 20px 6px;animation:fadeUp .7s .3s both}
-.awd-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
-.awd-h b{font-family:'NHN','Pretendard';font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.4px}
-.awd-h b em{font-style:normal;color:var(--red-d)}
-.awd-h span{font-size:12.5px;font-weight:700;color:var(--ink2)}
-.awd .awc{background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 20px -14px rgba(31,38,50,.4)}
+.awd{position:relative;z-index:2;padding:30px 20px 34px}
+.awd h2{text-align:center;font-family:'NHN','Pretendard';font-size:27px;letter-spacing:-.6px;color:var(--ink)}
+.awd h2 em{font-style:normal;color:var(--red-d);background:linear-gradient(transparent 58%,#FFD84D 58%,#FFD84D 92%,transparent 92%);padding:0 2px}
+.aks{display:grid;gap:14px;margin-top:20px}
+.ak{position:relative;display:flex;align-items:center;gap:13px;padding:16px 16px 16px 14px;border:2.5px solid var(--ink);border-radius:20px;background:#fff;box-shadow:4px 4px 0 var(--ink)}
+.ak .ic{flex:none;display:grid;place-items:center;width:50px;height:50px;border:2.5px solid var(--ink);border-radius:50%;background:var(--red);animation:bob 2.6s ease-in-out infinite;animation-delay:var(--d)}
+.ak.lk .ic{background:#FFD84D}
+.ak .ic svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ak.lk .ic svg{stroke:var(--ink)}
+.ak div{flex:1;min-width:0}
+.ak small{font-size:11.5px;font-weight:800;color:var(--red);letter-spacing:.02em}
+.ak b{display:block;margin-top:1px;font-family:'NHN','Pretendard';font-size:20px;font-weight:400;color:var(--ink);letter-spacing:-.3px}
+.ak p{margin-top:3px;font-size:12.5px;letter-spacing:-.4px;font-weight:600;color:var(--ink2);line-height:1.4}
+.ak em{flex:none;padding:6px 11px;border:2.5px solid var(--ink);border-radius:12px;background:#FFD84D;font-style:normal;font-family:'NHN','Pretendard';font-size:17px;color:var(--ink);transform:rotate(-6deg);box-shadow:2px 2px 0 var(--ink)}
+.awsec{position:relative;z-index:1;padding:34px 20px 30px;background:linear-gradient(180deg,#FFE6C7 0,#FFF6EA 80px,#fff 180px)}
+.ntc{position:relative;padding:26px 14px 18px;border:2.5px dashed var(--ink);border-radius:20px;background:#fff}
+.ntc-t{position:absolute;left:16px;top:-15px;padding:4px 12px;border:2.5px solid var(--ink);border-radius:10px;background:#FFD84D;box-shadow:3px 3px 0 var(--ink);font-size:13px;font-weight:800;color:var(--ink);transform:rotate(-3deg)}
+.ntc ul{list-style:none}
+.ntc li{position:relative;padding-left:22px;font-size:12.8px;font-weight:700;color:var(--ink);line-height:1.5;letter-spacing:-.3px}
+.ntc li+li{margin-top:10px}
+.ntc li:before{content:"";position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+/* motion */
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes popIn{0%{opacity:0;transform:translateY(26px) scale(.96)}60%{opacity:1;transform:translateY(-4px) scale(1.01)}100%{opacity:1;transform:none}}
+@keyframes slam{0%{opacity:0;transform:scale(2.4) rotate(-20deg)}55%{opacity:1;transform:scale(.88) rotate(-4deg)}100%{opacity:1;transform:scale(1) rotate(-6deg)}}
+.rv{opacity:0}
+.rv.in{animation:popIn .75s var(--spring) both;animation-delay:var(--d,0s)}
+.ak em{opacity:0}
+.ak.in em{animation:slam .55s var(--spring) both;animation-delay:calc(var(--d,0s) + .45s)}
+@media (prefers-reduced-motion:reduce){.rv,.ak em{opacity:1!important;animation:none!important}.ak .ic{animation:none}}
 /* award box (first screen) */
 .awb{position:relative;z-index:2;margin-top:14px;padding:10px 6px 12px;border-radius:18px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 10px 24px -14px rgba(31,38,50,.4),inset 0 0 0 1.5px rgba(31,38,50,.07);animation:fadeUp .7s .3s both}
 .awb-h{text-align:center;font-size:13px;font-weight:700;color:var(--ink2)}
@@ -346,11 +368,11 @@ h1{margin-top:14px}
       </header>
 
   <section class="awd">
-    <div class="awd-h"><b>총 <em>15명</em>에게 드려요</b><span>1인 1회 · 페이코 포인트 1만원</span></div>
-    <div class="awl">
-      <div class="awc"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9.5 3.5h5v3.2l-.8 3.3h-3.4l-.8-3.3z"/><path d="M5 13a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v2H5z"/><path d="M6 19h12"/></svg></span><div><b>도장왕</b><p>가장 여러 매장에서 주문한 분</p></div><em>7명</em></div>
-      <div class="awc"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg></span><div><b>단골왕</b><p>한 매장에서 가장 자주 주문한 분</p></div><em>7명</em></div>
-      <div class="awc lk"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 10h16v4H4zM6 14h12v6H6zM12 10v10"/><path d="M12 10c-2-3-5.5-3.5-5.5-1.2S10 10 12 10zm0 0c2-3 5.5-3.5 5.5-1.2S14 10 12 10z"/></svg></span><div><b>행운상</b><p>1건이라도 주문한 분 중 추첨</p></div><em>1명</em></div>
+    <h2 class="rv">총 <em>15명</em>에게 드려요</h2>
+    <div class="aks">
+      <div class="ak rv" style="--d:.08s"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9.5 3.5h5v3.2l-.8 3.3h-3.4l-.8-3.3z"/><path d="M5 13a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v2H5z"/><path d="M6 19h12"/></svg></span><div><small>여러 매장</small><b>도장왕</b><p>가장 여러 매장에서 주문한 분</p></div><em>7명</em></div>
+      <div class="ak rv" style="--d:.18s"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg></span><div><small>한 매장</small><b>단골왕</b><p>한 매장에서 가장 자주 주문한 분</p></div><em>7명</em></div>
+      <div class="ak lk rv" style="--d:.28s"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 10h16v4H4zM6 14h12v6H6zM12 10v10"/><path d="M12 10c-2-3-5.5-3.5-5.5-1.2S10 10 12 10zm0 0c2-3 5.5-3.5 5.5-1.2S14 10 12 10z"/></svg></span><div><small>추첨</small><b>행운상</b><p>1건이라도 주문한 분 중 추첨</p></div><em>1명</em></div>
     </div>
   </section>
 
@@ -363,12 +385,14 @@ h1{margin-top:14px}
  </div>
 
   <section class="awsec" id="awsec">
-    <p class="nts-h">유의사항</p>
-    <ul class="nts">
-      <li>단골 맺은 참여 매장 주문만 인정돼요</li>
-      <li>중복 시 도장왕 → 단골왕 → 행운상 순으로 선정해요</li>
-      <li>순위가 같으면 결제금액이 많은 순으로 선정해요</li>
-    </ul>
+    <div class="ntc rv">
+      <span class="ntc-t">유의사항</span>
+      <ul>
+        <li>단골 맺은 참여 매장 주문만 인정돼요</li>
+        <li>중복 시 도장왕 → 단골왕 → 행운상 순으로 선정해요</li>
+        <li>순위가 같으면 결제금액이 많은 순으로 선정해요</li>
+      </ul>
+    </div>
   </section>
 
   <div class="bottom">
@@ -557,6 +581,7 @@ const saved = () => { if (memo) return memo; try { return JSON.parse(localStorag
 const mPhone = d => `${d.slice(0, 3)}-${d.slice(3, 5)}**-${d.slice(7, 9)}**`;
 const mId = m => { const [u, h] = m.split('@'); return u.slice(0, 2) + '***' + (h ? '@' + h : ''); };
 $('#bJoin').onclick = howTo;
+(() => { const els = document.querySelectorAll('.rv'); if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; } const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { root: document.querySelector('.app'), threshold: .25 }); els.forEach(e => io.observe(e)); const vis = () => els.forEach(e => { const r = e.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) e.classList.add('in'); }); requestAnimationFrame(vis); setTimeout(vis, 300); setTimeout(() => els.forEach(e => e.classList.add('in')), 2500); })();
 
 function join() {
   let team = '';
