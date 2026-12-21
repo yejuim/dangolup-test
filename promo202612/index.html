@@ -195,6 +195,19 @@ h1{margin-top:14px}
 .chip.on{background:var(--ink)!important;color:#fff}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.pk{margin:2px 0 16px;padding:16px;border-radius:18px;background:linear-gradient(135deg,#EAF3FF,#FFF4D6);text-align:center}
+.pk-hd b{display:block;font-family:'NHN','Pretendard';font-size:19px;color:var(--ink)}
+.pk-hd span{display:block;margin-top:3px;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.pk-box{margin:12px auto 0;max-width:260px;height:64px;border-radius:14px;background:#fff;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pk-box b{font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.4px}
+.pk-box small{margin-top:2px;font-size:12px;font-weight:700;color:var(--ink2);min-height:15px}
+.pk-box.spin b{color:var(--ink2)}
+.pk-box.hit{animation:pkHit .45s var(--spring)}
+@keyframes pkHit{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:none}}
+.pk-row{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.pk-row button{height:42px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:800}
+.pk-go{background:var(--ink);color:#fff}
+.pk-see{background:#fff;color:var(--red-d);box-shadow:inset 0 0 0 1.5px var(--red)}
 .cs-lead{margin:2px 0 12px;font-size:13.5px;font-weight:700;color:var(--ink2)}
 .cs{margin-bottom:12px;padding:14px 14px 8px;border-radius:18px;background:#F7F9FB;animation:fadeUp .4s both}
 .cs-hd b{display:block;font-family:'NHN';font-size:16px}
@@ -383,8 +396,18 @@ function storeDetail(s, fromList) {
 $('#bStores').onclick = storeList;
 function course() {
   const by = n => D.stores.find(s => s.name === n);
-  openSheet('추천 코스', `<p class="cs-lead">가까운 식권 매장끼리 식사 + 카페로 묶었어요</p>` + D.courses.map((c, k) => `<div class="cs" style="animation-delay:${k * 60}ms"><div class="cs-hd"><b>${c.title}</b><span>${c.where}</span></div><ol>${c.stops.map((n, j) => { const s = by(n); return `<li><button data-i="${D.stores.indexOf(s)}"><i>${s.cat === '카페' ? '카페' : '식사'}</i><span class="nm">${s.name}</span>${s.ticket ? '<span class="tk">식권</span>' : ''}<em>›</em></button></li>`; }).join('')}</ol></div>`).join(''));
+  openSheet('추천 코스', `<div class="pk"><div class="pk-hd"><b>오늘 뭐 먹지?</b><span>고민될 땐 참여 매장 중 한 곳 골라드려요</span></div><div class="pk-box" id="pkBox"><b id="pkN">?</b><small id="pkM"></small></div><div class="pk-row"><button class="pk-go" id="pkGo">골라줘</button><button class="pk-see" id="pkSee" hidden>매장 보기</button></div></div><p class="cs-lead">가까운 식권 매장끼리 식사 + 카페로 묶었어요</p>` + D.courses.map((c, k) => `<div class="cs" style="animation-delay:${k * 60}ms"><div class="cs-hd"><b>${c.title}</b><span>${c.where}</span></div><ol>${c.stops.map((n, j) => { const s = by(n); return `<li><button data-i="${D.stores.indexOf(s)}"><i>${s.cat === '카페' ? '카페' : '식사'}</i><span class="nm">${s.name}</span>${s.ticket ? '<span class="tk">식권</span>' : ''}<em>›</em></button></li>`; }).join('')}</ol></div>`).join(''));
   $('#shB').onclick = e => { const b = e.target.closest('li button'); if (b) storeDetail(D.stores[b.dataset.i], false); };
+  const pool = D.stores.filter(s => s.cat !== '카페'); let pick = null, busy = false;
+  $('#pkGo').onclick = () => {
+    if (busy) return; busy = true; const box = $('#pkBox'); box.classList.remove('hit'); box.classList.add('spin'); $('#pkSee').hidden = true; $('#pkM').textContent = '';
+    let n = 0, d = 50; const tick = () => { const s = pool[Math.floor(Math.random() * pool.length)]; $('#pkN').textContent = s.name;
+      if (++n < 18) { d *= 1.12; setTimeout(tick, d); return; }
+      let f; do { f = pool[Math.floor(Math.random() * pool.length)]; } while (pool.length > 1 && pick && f === pick);
+      pick = f; $('#pkN').textContent = f.name; $('#pkM').textContent = `${f.menu}${f.ticket ? ' · 식권 가능' : ''}`;
+      box.classList.remove('spin'); void box.offsetWidth; box.classList.add('hit'); $('#pkGo').textContent = '다시 고르기'; $('#pkSee').hidden = false; busy = false; };
+    tick(); };
+  $('#pkSee').onclick = () => { if (pick) storeDetail(pick, false); };
 }
 
 let db = null;
