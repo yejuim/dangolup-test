@@ -400,7 +400,7 @@ function course() {
   const by = n => D.stores.find(s => s.name === n);
   openSheet('추천 코스', `<div class="pk"><div class="pk-hd"><b>오늘 뭐 먹지?</b><span>고민될 땐 참여 매장 중 한 곳 골라드려요</span></div><div class="pk-box" id="pkBox"><b id="pkN" class="q">?</b><small id="pkM"></small></div><div class="pk-row"><button class="pk-go" id="pkGo">골라줘</button><button class="pk-see" id="pkSee" hidden>매장 보기</button></div></div>` + D.courses.map((c, k) => `<div class="cs" style="animation-delay:${k * 60}ms"><div class="cs-hd"><b>${c.title}</b><span>${c.where}</span></div><ol>${c.stops.map((n, j) => { const s = by(n); return `<li><button data-i="${D.stores.indexOf(s)}"><i>${s.cat === '카페' ? '카페' : '식사'}</i><span class="nm">${s.name}</span>${s.ticket ? '<span class="tk">식권</span>' : ''}<em>›</em></button></li>`; }).join('')}</ol></div>`).join(''));
   $('#shB').onclick = e => { const b = e.target.closest('li button'); if (b) storeDetail(D.stores[b.dataset.i], false); };
-  const pool = D.stores.filter(s => s.cat !== '카페'); let pick = null, busy = false;
+  const pool = D.stores; let pick = null, busy = false;
   $('#pkGo').onclick = () => {
     if (busy) return; busy = true; const box = $('#pkBox'); box.classList.remove('hit'); box.classList.add('spin'); $('#pkN').classList.remove('q'); $('#pkSee').hidden = true; $('#pkM').textContent = '';
     let n = 0, d = 50; const tick = () => { const s = pool[Math.floor(Math.random() * pool.length)]; $('#pkN').textContent = s.name;
