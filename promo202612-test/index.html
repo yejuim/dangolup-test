@@ -111,6 +111,7 @@ h1 em{font-style:normal;color:#FFD84D}
 .back{display:inline-flex;align-items:center;gap:2px;margin-bottom:10px;padding:6px 11px 6px 8px;border-radius:999px;background:#F2F5F9;font-size:13px;font-weight:700;color:var(--ink2)}
 
 /* stores */
+.st .pl .po{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:5px;background:#EEF1F6;font-style:normal;font-size:11.5px;font-weight:700;color:var(--ink2)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;padding:8px 12px;border-radius:999px;background:#F2F5F9;font-size:13.5px;font-weight:700;color:var(--ink2)}
@@ -410,9 +411,7 @@ h1{margin-top:14px}
 </div>
 <canvas id="cf"></canvas>
 
-<script>// 구로 단골UP 도장깨기 — 공통 데이터 (HTML · 메일 이미지 공용)
-// 매장: 2026-12-18 리얼 센터 기준 매장식사 사용 19곳 중 합정뒷고기(15시 오픈) 제외 18곳 / 카테고리 = 센터 앱 노출 정보 2차 카테고리 / 식권 = 영업현황관리 + 사용자 확인
-window.PROMO = {
+<script>window.PROMO = {
   title: '구로 단골UP 도장깨기',
   period: '12.21 월 – 12.31 목',
   periodShort: '12/21 – 12/31',
@@ -452,17 +451,33 @@ window.PROMO = {
     { name: '함박정', sub: '구로디지털점', cat: '한식', ticket: true, zone: 'near', place: '동일테크노타운', addr: '디지털로26길 110', menu: '함박스테이크' },
     { name: '감,동', sub: '구로디지털단지점', cat: '일식', ticket: true, zone: 'near', place: '대륭포스트타워1차 지하1층', addr: '디지털로 288', menu: '덮밥 / 사케동' },
     { name: '호코', sub: '구로직영점', cat: '일식', ticket: false, zone: 'near', place: '디지털로 272 1층', addr: '디지털로 272', menu: '카츠 / 라멘' },
+    { name: '92소 명품한우', dine: false, cat: '한식', ticket: true, zone: 'near', place: '에이스하이엔드타워1차 1층', addr: '디지털로26길 5', menu: '한우' },
+    { name: '박가부대', dine: false, sub: '구로에이스하이엔드2차점', cat: '한식', ticket: true, zone: 'near', place: '에이스하이엔드타워2차 1층', addr: '디지털로26길 61', menu: '부대찌개' },
+    { name: '스시월', dine: false, sub: '구로점', cat: '일식', ticket: true, zone: 'near', place: '한영캐슬시티', addr: '디지털로26길 90', menu: '초밥' },
+    { name: '이치돈부리', dine: false, sub: '구로디지털점', cat: '일식', ticket: true, zone: 'near', place: '제이앤케이디지털타워 1층', addr: '디지털로26길 111', menu: '돈부리' },
+    { name: '백년집', dine: false, sub: '얼큰한 뼈해장국 구디직영점', cat: '한식', ticket: true, zone: 'near', place: '디지털로26길 123 1층', addr: '디지털로26길 123', menu: '뼈해장국' },
+    { name: '드멜로 커피', dine: false, cat: '카페', ticket: true, zone: 'near', place: '디지털로26길 123 지하1층', addr: '디지털로26길 123', menu: '커피' },
+    { name: '천하제육', dine: false, cat: '한식', ticket: true, zone: 'near', place: '대륭포스트타워1차 지하1층', addr: '디지털로 288', menu: '제육' },
+    { name: '그린온샐러드', dine: false, deliv: true, cat: '양식', ticket: true, zone: 'near', place: '대륭포스트타워1차 1층', addr: '디지털로 288', menu: '샐러드' },
+    { name: '원포', dine: false, sub: '구로디지털단지점', cat: '기타', ticket: true, zone: 'near', place: '대륭포스트타워1차 1층', addr: '디지털로 288' },
+    { name: '우지커피', dine: false, sub: '구로한신점', cat: '카페', ticket: true, zone: 'near', place: '한신아이티타워 1층', addr: '디지털로 272', menu: '커피' },
     { name: '명동할머니국수', sub: '구로점', cat: '한식', ticket: true, zone: 'gudi', place: '코오롱싸이언스밸리2차 지하1층', addr: '디지털로34길 55', menu: '비빔국수 / 잔치국수' },
     { name: '금가네장터', sub: '구로디지털점', cat: '한식', ticket: true, zone: 'gudi', place: '한화비즈메트로1차 지하', addr: '디지털로 242', menu: '순대국' },
     { name: '루이김밥', cat: '한식', ticket: true, zone: 'gudi', place: '한화비즈메트로1차', addr: '디지털로 242', menu: '김밥' },
     { name: '사천성', sub: '남구로점', cat: '중식', ticket: true, zone: 'gudi', place: '디지털로27길 47 1층', addr: '디지털로27길 47', menu: '짜장면' },
+    { name: '군산아구찜', dine: false, cat: '한식', ticket: true, zone: 'gudi', place: '한화비즈메트로1차 지하1층', addr: '디지털로 242', menu: '아구찜' },
+    { name: '청년다방', dine: false, sub: '구로지하이시티점', cat: '한식', ticket: true, zone: 'gudi', place: '디지털로 243 1층', addr: '디지털로 243', menu: '떡볶이' },
+    { name: '파랑떡볶이', dine: false, sub: '구로디지털단지점', cat: '한식', ticket: true, zone: 'gudi', place: '디지털로27길 58', addr: '디지털로27길 58', menu: '떡볶이' },
+    { name: 'Pho27', dine: false, deliv: true, sub: '포27', cat: '아시안', ticket: true, zone: 'gudi', place: '디지털로27길 52 1층', addr: '디지털로27길 52', menu: '쌀국수' },
+    { name: '오징어 맛집', dine: false, deliv: true, cat: '한식', ticket: true, zone: 'gudi', place: '디지털로32가길 1 지하1층', addr: '디지털로32가길 1', menu: '오징어' },
+    { name: '정남옥순대국', dine: false, sub: '구로디지털점', cat: '한식', ticket: true, zone: 'gudi', place: '디지털로33길 27 1층', addr: '디지털로33길 27', menu: '순대국' },
     { name: '포비엣', sub: '베트남 쌀국수', cat: '아시안', ticket: false, zone: 'gudi', place: '디지털로33길 27', addr: '디지털로33길 27', menu: '베트남 쌀국수' },
     { name: '7번가피자', sub: '구로가산점', cat: '양식', ticket: false, zone: 'gudi', place: '디지털로 238', addr: '디지털로 238', menu: '피자' },
     { name: '그릭밀', deliv: true, cat: '카페', ticket: false, zone: 'gudi', place: '디지털로32가길 1', addr: '디지털로32가길 1', menu: '그릭요거트' },
     { name: '구디 빙수', deliv: true, cat: '카페', ticket: false, zone: 'gudi', place: '디지털로32가길 9', addr: '디지털로32가길 9', menu: '빙수' },
     { name: '명품임실치즈피자', deliv: true, sub: '구로본점', cat: '양식', ticket: false, zone: 'far', place: '가산초등학교 건너편', addr: '시흥대로161길 50', menu: '피자' },
   ],
-  catColor: { '카페': ['#B7794C', '#F3DCC6'], '한식': ['#E07A2F', '#FFE1C4'], '일식': ['#3F9C8E', '#CDEDE7'], '중식': ['#D9452F', '#FFD3C9'], '양식': ['#D99A1E', '#FFEDB8'], '아시안': ['#5E9E4C', '#DCEFCF'] },
+  catColor: { '카페': ['#B7794C', '#F3DCC6'], '한식': ['#E07A2F', '#FFE1C4'], '일식': ['#3F9C8E', '#CDEDE7'], '중식': ['#D9452F', '#FFD3C9'], '양식': ['#D99A1E', '#FFEDB8'], '아시안': ['#5E9E4C', '#DCEFCF'], '기타': ['#7A86A0', '#E3E8F2'] },
 };
 </script>
 <script>
@@ -480,7 +495,7 @@ const TONES = [['#FF7A93', '#FFD3DC'], ['#2FBF94', '#BFEFDF'], ['#FF9F2E', '#FFE
   const hs = [178, 204, 170, 196, 184, 208, 174, 192];
   const one = D.stores.map((s, i) => { const [a, bg] = TONES[i % TONES.length], w = Math.max(100, s.name.length * 14 + 40);
     return `<div class="shop" style="width:${w}px;height:calc(${hs[i % 8]}px * var(--k,1));--bg:${bg};--a:${a}">${s.ticket ? '<i class="coin"></i>' : ''}<div class="sign" data-i="${i}">${s.name}${s.ticket ? '<span class="tk">식권</span>' : ''}</div><div class="win"></div><div class="awn"></div><div class="front"><b></b><b></b></div></div>`; }).join('');
-  const tr = $('#shTrack'); tr.innerHTML = one + one;
+  const tr = $('#shTrack'); tr.innerHTML = one + one; tr.style.animationDuration = D.stores.length * 3.9 + 's';
   tr.onclick = e => { const g = e.target.closest('.sign'); if (g) { openSheet('', ''); storeDetail(D.stores[g.dataset.i], false); } };
   const sk = Array.from({ length: 22 }, (_, i) => `<i style="width:${30 + (i * 37) % 40}px;height:${60 + (i * 53) % 100}px"></i>`).join(''); $('#sky').innerHTML = sk + sk;
   const fit = () => { document.documentElement.style.setProperty('--bh', $('.bottom').offsetHeight + 'px'); const st = $('.street'); st.style.setProperty('--k', Math.min(1, Math.max(.6, (st.clientHeight - 62 - 44) / 208))); }; fit(); addEventListener('resize', fit);
@@ -503,13 +518,13 @@ function storeList() {
   const f = s => cur === '전체' || (cur === '식권' ? s.ticket : s.cat === cur);
   let h = tabs('s') + `<div class="chips">${cats.map(c => `<button class="chip${c === cur ? ' on' : ''}" data-c="${c}">${c}</button>`).join('')}</div>`, k = 0;
   for (const z of ['near', 'gudi', 'far']) { const arr = D.stores.filter(s => s.zone === z && f(s)); if (!arr.length) continue;
-    h += `<div class="zone"><i></i>${D.zones[z]}<span>${arr.length}곳</span></div>` + arr.map(s => { const [a, bg] = col(s.cat); return `<button class="st" data-i="${D.stores.indexOf(s)}" style="animation-delay:${k++ * 25}ms;--a:${a};--bg:${bg}"><span><div class="nm">${s.name}${s.sub ? `<small>${s.sub}</small>` : ''}</div><div class="pl">${s.place}</div></span>${s.ticket ? '<span class="tk">식권</span>' : ''}<em>›</em></button>`; }).join(''); }
+    h += `<div class="zone"><i></i>${D.zones[z]}<span>${arr.length}곳</span></div>` + arr.map(s => { const [a, bg] = col(s.cat); return `<button class="st" data-i="${D.stores.indexOf(s)}" style="animation-delay:${k++ * 25}ms;--a:${a};--bg:${bg}"><span><div class="nm">${s.name}${s.sub ? `<small>${s.sub}</small>` : ''}</div><div class="pl">${s.place}${s.dine === false ? `<i class="po">픽업${s.deliv ? ' / 배달' : ''}만</i>` : ''}</div></span>${s.ticket ? '<span class="tk">식권</span>' : ''}<em>›</em></button>`; }).join(''); }
   openSheet('매장 · 추천 코스', h);
   $('#shB').onclick = e => { if (tabClick(e)) return; const c = e.target.closest('.chip'); if (c) { cur = c.dataset.c; storeList(); return; } const b = e.target.closest('.st'); if (b) storeDetail(D.stores[b.dataset.i], 'list'); };
 }
 function storeDetail(s, fromList) {
   const q = encodeURIComponent('서울 구로구 ' + s.addr + ' ' + s.name);
-  const ch = ['매장식사', '픽업'].concat(s.deliv ? ['배달'] : []);
+  const ch = (s.dine === false ? ['픽업'] : ['매장식사', '픽업']).concat(s.deliv ? ['배달'] : []);
   $('#shT').textContent = s.name;
   $('#shB').innerHTML = `${s.sub ? `<div class="dt-sub"><span>${s.sub}</span></div>` : ''}
   <dl class="dt">
@@ -531,7 +546,7 @@ function course() {
     let n = 0, d = 50; const tick = () => { const s = pool[Math.floor(Math.random() * pool.length)]; $('#pkN').textContent = s.name;
       if (++n < 18) { d *= 1.12; setTimeout(tick, d); return; }
       let f; do { f = pool[Math.floor(Math.random() * pool.length)]; } while (pool.length > 1 && pick && f === pick);
-      pick = f; $('#pkN').textContent = f.name; $('#pkM').textContent = `${f.menu}${f.ticket ? ' · 식권 가능' : ''}`;
+      pick = f; $('#pkN').textContent = f.name; $('#pkM').textContent = [f.menu, f.ticket ? '식권 가능' : ''].filter(Boolean).join(' · ');
       box.classList.remove('spin'); void box.offsetWidth; box.classList.add('hit'); $('#pkGo').textContent = '다시 고르기'; $('#pkSee').hidden = false; busy = false; };
     tick(); };
   $('#pkSee').onclick = () => { if (pick) storeDetail(pick, 'course'); };
